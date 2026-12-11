@@ -142,6 +142,15 @@
         flags: {}
         environment: {}
         extra_rpaths: [/usr/workspace/raja-dev/clang_sycl_16b7bcb09915_hip_gcc10.3.1_rocm6.4.3/lib, /usr/workspace/raja-dev/clang_sycl_16b7bcb09915_hip_gcc10.3.1_rocm6.4.3/lib64]
+    - spec: llvm@23.0.0git+clang~flang~lld~lldb
+      prefix: /usr/workspace/raja-dev/clang_sycl_71767974d44a_hip_gcc10.3.1_rocm6.4.3
+      extra_attributes:
+        compilers:
+          c: /usr/workspace/raja-dev/clang_sycl_71767974d44a_hip_gcc10.3.1_rocm6.4.3/bin/clang
+          cxx: /usr/workspace/raja-dev/clang_sycl_71767974d44a_hip_gcc10.3.1_rocm6.4.3/bin/clang++
+        flags: {}
+        environment: {}
+        extra_rpaths: [/usr/workspace/raja-dev/clang_sycl_71767974d44a_hip_gcc10.3.1_rocm6.4.3/lib, /usr/workspace/raja-dev/clang_sycl_71767974d44a_hip_gcc10.3.1_rocm6.4.3/lib64]
   llvm-amdgpu:
     externals:
     - spec: llvm-amdgpu@5.7.1
@@ -552,6 +561,13 @@
     - spec: '%[virtuals=c]llvm@22.0.0git+clang~flang~lld~lldb'
       when: '%c'
     - spec: '%[virtuals=cxx]llvm@22.0.0git+clang~flang~lld~lldb'
+      when: '%cxx'
+    - spec: '%[virtuals=fortran]gcc@10.3.1'
+      when: '%fortran'
+  sycl-clang-23-gcc-10:
+    - spec: '%[virtuals=c]llvm@23.0.0git+clang~flang~lld~lldb'
+      when: '%c'
+    - spec: '%[virtuals=cxx]llvm@23.0.0git+clang~flang~lld~lldb'
       when: '%cxx'
     - spec: '%[virtuals=fortran]gcc@10.3.1'
       when: '%fortran'
